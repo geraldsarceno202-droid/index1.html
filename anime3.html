@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ANIME UNIVERSE</title>
+
+<style>
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background-image: url("anime2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: #10051d;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 3, 20, 0.78);
+    z-index: -1;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px 15px;
+}
+
+header h1 {
+    font-size: clamp(30px, 6vw, 50px);
+    color: #d8a5ff;
+    text-shadow: 0 0 15px #a855f7;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #e9d5ff;
+    font-size: 16px;
+}
+
+/* REPRODUCTOR DE MÚSICA */
+
+.reproductor {
+    text-align: center;
+    margin: 20px auto 30px;
+}
+
+#botonMusica {
+    background: linear-gradient(135deg, #9333ea, #db2777);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 11px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #a855f7;
+    transition: 0.3s;
+}
+
+#botonMusica:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #d8b4fe;
+}
+
+/* MENÚ */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(20, 5, 40, 0.85);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 20px;
+    background: rgba(168, 85, 247, 0.25);
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+nav a:hover {
+    background: #9333ea;
+    box-shadow: 0 0 12px #a855f7;
+}
+
+/* SECCIONES */
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+section h2 {
+    text-align: center;
+    color: #d8b4fe;
+    font-size: 28px;
+    text-shadow: 0 0 10px #9333ea;
+    margin-bottom: 25px;
+}
+
+/* LISTAS DE ANIME */
+
+.lista-anime {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.anime {
+    background: rgba(35, 12, 55, 0.88);
+    padding: 15px;
+    border-radius: 15px;
+    border: 1px solid rgba(216, 180, 254, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.anime:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 15px #9333ea;
+}
+
+.anime span {
+    font-size: 15px;
+}
+
+.corazon {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.corazon:hover {
+    transform: scale(1.2);
+}
+
+.corazon.activo {
+    color: #ff4d91;
+}
+
+/* GALERÍA */
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #a855f7;
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+    transition: 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px #c084fc;
+}
+
+/* FAVORITOS */
+
+#mensajeFavoritos {
+    text-align: center;
+    color: #e9d5ff;
+    margin-top: 20px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: rgba(20, 5, 40, 0.9);
+    color: #d8b4fe;
+    margin-top: 40px;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    header {
+        padding-top: 25px;
+    }
+
+    nav {
+        gap: 7px;
+        padding: 10px 5px;
+    }
+
+    nav a {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    section {
+        padding: 25px 15px;
+    }
+
+    section h2 {
+        font-size: 24px;
+    }
+
+    .lista-anime {
+        grid-template-columns: 1fr;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .galeria img {
+        height: 210px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>🌌 ANIME UNIVERSE 🌌</h1>
+
+    <p>Un universo lleno de historias, aventuras y emociones.</p>
+
+    <!-- REPRODUCTOR DE MÚSICA -->
+
+    <div class="reproductor">
+
+        <audio id="musica" loop>
+            <source src="anime-loop-sin-corte.mp3" type="audio/mpeg">
+        </audio>
+
+        <button id="botonMusica" onclick="reproducirMusica()">
+            ▶ Reproducir música
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- MENÚ DE NAVEGACIÓN -->
+
+<nav>
+
+    <a href="#shonen">Shonen</a>
+    <a href="#terror">Terror</a>
+    <a href="#romance">Romance</a>
+    <a href="#galeria">Galería</a>
+    <a href="#favoritos">❤️ Favoritos</a>
+
+</nav>
+
+
+<!-- SHONEN -->
+
+<section id="shonen">
+
+    <h2>⚔️ ANIMES SHONEN</h2>
+
+    <div class="lista-anime" id="listaShonen"></div>
+
+</section>
+
+
+<!-- TERROR -->
+
+<section id="terror">
+
+    <h2>👻 ANIMES DE TERROR</h2>
+
+    <div class="lista-anime" id="listaTerror"></div>
+
+</section>
+
+
+<!-- ROMANCE -->
+
+<section id="romance">
+
+    <h2>💗 ANIMES DE ROMANCE</h2>
+
+    <div class="lista-anime" id="listaRomance"></div>
+
+</section>
+
+
+<!-- GALERÍA -->
+
+<section id="galeria">
+
+    <h2>🖼️ GALERÍA DE ANIME</h2>
+
+    <div class="galeria">
+
+        <img src="images.jpg" alt="Anime">
+        <img src="plasticmemories.jpg" alt="Plastic Memories">
+        <img src="koy to uso.jpg" alt="Koi to Uso">
+        <img src="nasa.jpg" alt="Anime">
+        <img src="atry.jpg" alt="ATRI">
+        <img src="magiavander.jpg" alt="Wistoria">
+        <img src="dodoro.jpg" alt="Dororo">
+        <img src="kabaneri.jpg" alt="Kabaneri">
+        <img src="kenichi.jpg" alt="Kenichi">
+        <img src="diabolic lover.jpg" alt="Diabolik Lovers">
+        <img src="elfen lied.jpg" alt="Elfen Lied">
+        <img src="another.jpg" alt="Another">
+        <img src="shiki.jpg" alt="Shiki">
+        <img src="images (2).jpg" alt="Anime">
+        <img src="descarga.jpg" alt="Anime">
+        <img src="images (3).jpg" alt="Anime">
+        <img src="images (4).jpg" alt="Anime">
+        <img src="descarga (1).jpg" alt="Anime">
+
+    </div>
+
+</section>
+
+
+<!-- FAVORITOS -->
+
+<section id="favoritos">
+
+    <h2>❤️ MIS ANIMES FAVORITOS</h2>
+
+    <div class="lista-anime" id="listaFavoritos"></div>
+
+    <p id="mensajeFavoritos">
+        Aquí aparecerán los animes que marques con el corazón.
+    </p>
+
+</section>
+
+
+<footer>
+
+    <p>🌌 ANIME UNIVERSE 🌌</p>
+    <p>Creado para los amantes del anime ❤️</p>
+
+</footer>
+
+
+<script>
+
+/* LISTAS DE ANIME */
+
+const shonen = [
+    "Solo Leveling",
+    "Dororo",
+    "Kenichi",
+    "Kabaneri",
+    "Wistoria: Varita y Espada",
+    "Beelzebub",
+    "Explosión de Tempestad",
+    "El Juego de Darwin",
+    "GetBackers",
+    "Rurouni Kenshin"
+];
+
+const terror = [
+    "Shiki",
+    "Another",
+    "Elfen Lied",
+    "El verano en que murió Hikaru",
+    "Junji Ito Maniac",
+    "Made in Abyss",
+    "Uzumaki",
+    "Mieruko-chan"
+];
+
+const romance = [
+    "ATRI: My Dear Moments",
+    "Jitsu wa Watashi wa",
+    "Pseudo Harem",
+    "Koi to Uso",
+    "Koi wa Sekai Seifuku no Ato de",
+    "Senpai ga Uzai Kouhai no Hanashi",
+    "Plastic Memories",
+    "Kaguya-sama",
+    "Horimiya",
+    "Las Quintillizas",
+    "Your Lie in April",
+    "Kimi ni Todoke",
+    "Una Voz Silenciosa",
+    "Kamisama Hajimemashita",
+    "Kaichou wa Maid-sama!",
+    "Boku no Kokoro",
+    "Diabolik Lovers",
+    "Tonikaku Kawaii"
+];
+
+
+/* SISTEMA DE FAVORITOS */
+
+let favoritos = JSON.parse(
+    localStorage.getItem("animeFavoritos")
+) || [];
+
+
+/* CREAR ANIMES EN PANTALLA */
+
+function crearLista(animes, contenedor) {
+
+    const elemento = document.getElementById(contenedor);
+
+    elemento.innerHTML = "";
+
+    animes.forEach(anime => {
+
+        const div = document.createElement("div");
+        div.className = "anime";
+
+        const nombre = document.createElement("span");
+        nombre.textContent = anime;
+
+        const boton = document.createElement("button");
+
+        boton.className = "corazon";
+
+        boton.textContent = favoritos.includes(anime) ? "♥" : "♡";
+
+        if (favoritos.includes(anime)) {
+            boton.classList.add("activo");
+        }
+
+        boton.onclick = () => {
+
+            cambiarFavorito(anime);
+
+        };
+
+        div.appendChild(nombre);
+        div.appendChild(boton);
+
+        elemento.appendChild(div);
+
+    });
+
+}
+
+
+/* AGREGAR Y QUITAR FAVORITOS */
+
+function cambiarFavorito(anime) {
+
+    if (favoritos.includes(anime)) {
+
+        favoritos = favoritos.filter(item => item !== anime);
+
+    } else {
+
+        favoritos.push(anime);
+
+    }
+
+    localStorage.setItem(
+        "animeFavoritos",
+        JSON.stringify(favoritos)
+    );
+
+    actualizarPantalla();
+
+}
+
+
+/* MOSTRAR FAVORITOS */
+
+function mostrarFavoritos() {
+
+    const contenedor = document.getElementById("listaFavoritos");
+
+    const mensaje = document.getElementById("mensajeFavoritos");
+
+    contenedor.innerHTML = "";
+
+    if (favoritos.length === 0) {
+
+        mensaje.style.display = "block";
+
+    } else {
+
+        mensaje.style.display = "none";
+
+        favoritos.forEach(anime => {
+
+            const div = document.createElement("div");
+
+            div.className = "anime";
+
+            const nombre = document.createElement("span");
+
+            nombre.textContent = anime;
+
+            const boton = document.createElement("button");
+
+            boton.className = "corazon activo";
+
+            boton.textContent = "♥";
+
+            boton.onclick = () => {
+
+                cambiarFavorito(anime);
+
+            };
+
+            div.appendChild(nombre);
+
+            div.appendChild(boton);
+
+            contenedor.appendChild(div);
+
+        });
+
+    }
+
+}
+
+
+/* ACTUALIZAR TODA LA PÁGINA */
+
+function actualizarPantalla() {
+
+    crearLista(shonen, "listaShonen");
+
+    crearLista(terror, "listaTerror");
+
+    crearLista(romance, "listaRomance");
+
+    mostrarFavoritos();
+
+}
+
+
+/* REPRODUCTOR DE MÚSICA */
+
+function reproducirMusica() {
+
+    const musica = document.getElementById("musica");
+
+    const boton = document.getElementById("botonMusica");
+
+    if (musica.paused) {
+
+        musica.play().then(() => {
+
+            boton.textContent = "❚❚ Pausar música";
+
+        }).catch(() => {
+
+            boton.textContent = "▶ Reproducir música";
+
+        });
+
+    } else {
+
+        musica.pause();
+
+        boton.textContent = "▶ Reproducir música";
+
+    }
+
+}
+
+
+/* INICIAR PÁGINA */
+
+actualizarPantalla();
+
+</script>
+
+</body>
+</html>
